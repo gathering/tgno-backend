@@ -1,5 +1,4 @@
 from rest_framework.fields import Field
-from wagtail.api.v2.serializers import PageSerializer
 
 from aktuelt.serializers import NewsBodySerializer
 
@@ -17,7 +16,8 @@ class FaqChildPageSerializer(Field):
         ]
 
 
-class InfoChildPageSerializer(PageSerializer):
+# A plain Field: wagtail.api.v2.serializers loads the Page model on import (Wagtail 8), which is too early for models.py
+class InfoChildPageSerializer(Field):
     def to_representation(self, pages):
         return [
             {

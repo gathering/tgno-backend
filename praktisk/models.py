@@ -1,6 +1,6 @@
 from django.db import models
 from wagtail.admin.panels import FieldPanel, InlinePanel, MultiFieldPanel
-from wagtail.api.v2.views import APIField
+from wagtail.api import APIField
 from wagtail.fields import RichTextField
 from wagtail.models import Page
 

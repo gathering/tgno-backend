@@ -19,11 +19,16 @@
     {% if DISABLE_LOCAL_AUTH is False %}
         {{ block.super }}
     {% endif %}
+{% endblock %}
+
+{# social-auth-app-django only starts a login with POST, so this is a form of its own with its own CSRF token (Wagtail's token is inside login_form, which is hidden when local auth is disabled) #}
+{% block below_login %}
     {% if KEYCLOAK_LOGIN is True %}
-        {% if DISABLE_LOCAL_AUTH is False %}
-            <br/>
-            <br/>
-        {% endif %}
-        <a href="{% url "social:begin" "keycloak" %}"><button type="button" class="button">Login using Wannabe5</button></a>
+        <form class="login-form" action="{% url "social:begin" "keycloak" %}" method="post">
+            {% csrf_token %}
+            <footer class="form-actions">
+                <button type="submit" class="button">Login using Wannabe5</button>
+            </footer>
+        </form>
     {% endif %}
 {% endblock %}
